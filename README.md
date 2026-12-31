@@ -4,11 +4,13 @@
 
 Test DNS policy offline, then run a loopback DNS relay with certificate-verified DNS over TLS. View aggregate decisions in a Hindi or English terminal. Linux also has a separate NFQUEUE gateway and live status reader.
 
+[Beta 5 release page](https://github.com/rakshanex/rakshanex-firewall-releases/releases/tag/v0.1.0-beta.5)
+
 ### First run
 
-**[Download Rakshanex Firewall Beta 5 for Windows, Linux and macOS](https://github.com/rakshanex/rakshanex-firewall-releases/raw/0ef871898f8bf0be4df7e84eb16aa2a6d987d124/Rakshanex-Firewall-Beta5.zip)** · [SHA256SUMS.txt](https://github.com/rakshanex/rakshanex-firewall-releases/blob/0ef871898f8bf0be4df7e84eb16aa2a6d987d124/SHA256SUMS.txt)
+**[Download Rakshanex Firewall Beta 5 for Windows, Linux and macOS](https://github.com/rakshanex/rakshanex-firewall-releases/raw/0ef871898f8bf0be4df7e84eb16aa2a6d987d124/Rakshanex-Firewall-Beta5.zip)** · [SHA256SUMS.txt](https://github.com/rakshanex/rakshanex-firewall-releases/raw/0ef871898f8bf0be4df7e84eb16aa2a6d987d124/SHA256SUMS.txt)
 
-If the download does not start, open the [ZIP file page](https://github.com/rakshanex/rakshanex-firewall-releases/blob/0ef871898f8bf0be4df7e84eb16aa2a6d987d124/Rakshanex-Firewall-Beta5.zip) and choose **Download raw file**. GitHub's automatic source archives for this tag contain only the repository's original README.
+If the download does not start, open the [ZIP file page](https://github.com/rakshanex/rakshanex-firewall-releases/blob/0ef871898f8bf0be4df7e84eb16aa2a6d987d124/Rakshanex-Firewall-Beta5.zip) and choose **Download raw file**. Use the named ZIP above. GitHub’s automatic source archives contain a snapshot of this distribution repository.
 
 ```text
 c87f3ce67b4264d345c5d3e6911909565215c4af42b21e589002006976c0a688  Rakshanex-Firewall-Beta5.zip
