@@ -1,0 +1,41 @@
+name: Publish verified Beta 5 distribution
+on:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/publish-beta5.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  packages: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master' && github.repository == 'rakshanex/rakshanex-firewall-releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify immutable release files
+        run: |
+          base=https://raw.githubusercontent.com/rakshanex/rakshanex-firewall-releases/2d2c7781f24ecff29ab3e9857299161446d931f1
+          curl -fsSLO "$base/Rakshanex-Firewall-Beta5.zip"
+          echo 'c87f3ce67b4264d345c5d3e6911909565215c4af42b21e589002006976c0a688  Rakshanex-Firewall-Beta5.zip' > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Attach missing files to the existing beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          names=$(gh release view v0.1.0-beta.5 -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          for file in Rakshanex-Firewall-Beta5.zip SHA256SUMS.txt; do
+            if ! grep -Fxq "$file" <<< "$names"; then
+              gh release upload v0.1.0-beta.5 -R "$GITHUB_REPOSITORY" "$file"
+            fi
+          done
+      - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965
+      - name: Publish downloadable OCI artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | oras login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          oras push ghcr.io/rakshanex/rakshanex-firewall-beta:v0.1.0-beta.5 \
+            --annotation "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --artifact-type application/vnd.rakshanex.firewall.distribution.v1 \
+            Rakshanex-Firewall-Beta5.zip:application/zip SHA256SUMS.txt:text/plain
